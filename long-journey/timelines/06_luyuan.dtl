@@ -1,6 +1,6 @@
 [background arg="res://art/backgrounds/luyuan_garden.png" fade="0.0"]
 audio action -
-[color=#696969][i]※当前位置  露园※[/i][/color] #id:lj_07_maze_entry_000
+[color=#696969][i]※当前位置  露园※[/i][/color] #id:lj_06_luyuan_000
 露园距今有800多年历史，说是古代一个叫海临王的人修建的。
 园子里没人管理破败得很，我想里面要是有点什么野花野草，摘几朵无伤大雅吧？
 .....
@@ -19,5 +19,5 @@ audio action -
 - 买票进园（4元） | [if {money} >= 2] [else="disable" alt_text="金钱不足（需要 2 元）。"]
     set {money} -= 4.0
     jump 07_maze_entry/
-- 回到十字路口
+- 现在先不去，回到十字路口
     jump 03_crossroads/

@@ -12,6 +12,8 @@ var catalogs: Dictionary = {}
 var dialogic_sources: Dictionary = {}
 var dialogue: Dictionary = {}
 var _shared_keys: Dictionary = {}
+var _dialogic_source_origins: Dictionary = {}
+var _duplicate_dialogic_keys: Dictionary = {}
 var _variables := RegEx.create_from_string(r"(?<!\\)\{([^{}]+)\}")
 
 
@@ -22,6 +24,8 @@ func _ready() -> void:
 			_fail("Invalid or duplicate translation resource: " + path)
 			return
 		catalogs[catalog.locale] = catalog
+	if is_source_only_editing():
+		_detach_target_translations()
 	if not _collect_dialogic_sources():
 		return
 	if not _validate_catalogs(false):
@@ -50,10 +54,44 @@ func _collect_dialogic_sources() -> bool:
 				if source.is_empty():
 					continue
 				var key := event.get_property_translation_key(property)
-				if dialogic_sources.has(key):
-					return _fail("Duplicate Dialogic source key: " + key)
-				dialogic_sources[key] = source
+				if not _note_dialogic_source(key, source, str(path)):
+					return false
 	return true
+
+
+func _detach_target_translations() -> void:
+	# English catalogs stay on disk for a later localization pass. Dialogic tr() must not read them while Chinese is being written.
+	for translation in TranslationServer.get_translations():
+		if not catalogs.has(translation.locale) or translation.locale == SOURCE_LOCALE:
+			continue
+		TranslationServer.remove_translation(translation)
+
+
+func _note_dialogic_source(key: String, source: String, origin: String) -> bool:
+	if not dialogic_sources.has(key):
+		dialogic_sources[key] = source
+		_dialogic_source_origins[key] = origin
+		return true
+	_duplicate_dialogic_keys[key] = true
+	var message := "Duplicate Dialogic source key: %s (%s and %s)" % [key, _dialogic_source_origins[key], origin]
+	if is_source_only_editing():
+		push_warning("Localization: " + message)
+		return true
+	return _fail(message)
+
+
+func _template_for_record(record: Dictionary) -> String:
+	var key := str(record.get("key", ""))
+	var source := str(record.get("source", ""))
+	# A shared translation key cannot tell two Chinese lines apart. Use the line that was actually spoken.
+	if _duplicate_dialogic_keys.has(key) and not source.is_empty():
+		return source
+	if key.is_empty():
+		if source.is_empty():
+			_fail("Dialogue record is missing inline source text")
+			return ""
+		return source
+	return text(key)
 
 
 func _is_dialogic_key(key: String) -> bool:
@@ -203,7 +241,7 @@ func record_event(event: DialogicEvent) -> Dictionary:
 
 
 func _event_text(event: DialogicEvent) -> String:
-	if event._translation_id.is_empty():
+	if event._translation_id.is_empty() or _duplicate_dialogic_keys.has(event.get_property_translation_key("text")):
 		return String(event._get_property_original_translation("text"))
 	return text(event.get_property_translation_key("text"))
 
@@ -235,11 +273,11 @@ func valid_saved_dialogue(record: Dictionary) -> bool:
 	if record.key.is_empty():
 		if not record.get("source") is String or str(record.get("source", "")).strip_edges().is_empty() or not event._translation_id.is_empty():
 			return false
-		template = str(record["source"])
+		template = _template_for_record(record)
 	else:
 		if event.get_property_translation_key("text") != record.key:
 			return false
-		template = text(record.key)
+		template = _template_for_record(record)
 	var variables := {}
 	for found in _variables.search_all(template):
 		variables[found.get_string(1)] = true
@@ -256,15 +294,7 @@ func render_record(record: Dictionary) -> String:
 	var values: Dictionary = record["variables"].duplicate(true)
 	if values.has("player_name"):
 		values["player_name"] = player_name(str(values["player_name"]))
-	var template := ""
-	if str(record["key"]).is_empty():
-		template = str(record.get("source", ""))
-		if template.is_empty():
-			_fail("Dialogue record is missing inline source text")
-			return ""
-	else:
-		template = text(record["key"])
-	return substitute(template, values)
+	return substitute(_template_for_record(record), values)
 
 
 func _text_started(_info: Dictionary) -> void:

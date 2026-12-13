@@ -1,4 +1,6 @@
+from contextlib import redirect_stderr
 import importlib.util
+from io import StringIO
 from pathlib import Path
 import sys
 import tempfile
@@ -56,6 +58,20 @@ class LocalizationTests(unittest.TestCase):
         )
         with self.assertRaisesRegex(ValueError, "duplicate Dialogic source ID lj_shared_000"):
             localization.extract_dialogic_sources(project)
+
+    def test_duplicate_dialogic_id_does_not_block_chinese_authoring(self):
+        project = self.root / "project"
+        (project / "timelines").mkdir(parents=True)
+        (project / "timelines/first.dtl").write_text("露园 #id:lj_shared_000\n", encoding="utf-8")
+        (project / "timelines/second.dtl").write_text("迷宫 #id:lj_shared_000\n", encoding="utf-8")
+        captured = StringIO()
+        with redirect_stderr(captured):
+            sources = localization.extract_dialogic_sources(project, strict=False)
+        self.assertEqual(sources["Text/lj_shared_000/text"], "露园")
+        warning = captured.getvalue()
+        self.assertIn("duplicate Dialogic source ID lj_shared_000", warning)
+        self.assertIn("second.dtl", warning)
+        self.assertIn("first.dtl", warning)
 
     def test_dialogic_translation_can_exist_only_in_target_catalog(self):
         key = "Text/lj_start_000/text"

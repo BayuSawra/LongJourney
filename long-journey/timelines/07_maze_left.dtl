@@ -1,19 +1,31 @@
-[background arg="res://art/backgrounds/maze_left_garden.png" fade="0.0"]
-
-audio action -
-audio ambience -
-audio ambience "res://audio/sfx/31_banquet/dinner_atmo_wav.mp3" [loop="true", fade="0.5", volume="-8", bus="SFX"]
-[color=#696969][i]※当前位置  迷宫※[/i][/color] #id:lj_07_maze_left_000
-
-沿路穿过门洞到花园，有戏却不见戏台；想搞花，植物茂盛却没有花。紫袍男人喊“哟~王爷来了”，钳住左臂拖到人群中心；主角想抽手被更用力抓住，他小声说：“王爷，前个月那个女的的男人，已经杀了。嘿嘿，正在给您抓来的路上。” #id:lj_07_maze_left_001
-
-- 你杀人了？ #id:lj_07_maze_left_002
-    他愣了一秒，咧嘴笑，露出整齐的牙齿，眼里闪着金光，用力拍背说：“王爷！不是我杀人，是你要杀的人啊！” #id:lj_07_maze_left_003
-    主角感觉不妙想逃，被钳住的手发麻，血液无法流通，左手应该就要废了。 #id:lj_07_maze_left_004
-    他见主角呆滞，说：“王爷你是不是哪里不舒服？今日怎么没了兴致？”说着将主角抓到假山迷宫入口，“王爷你进去吧，都准备好了。” #id:lj_07_maze_left_005
-    jump 07_maze_middle/
-- 谁叫你杀的？把人给我复活了。 #id:lj_07_maze_left_008
-    他狐疑着嘟囔：“啊？男的你也要吗？”说“得嘞王爷，我一会儿就叫人给他挖出来”，一边抓着主角到假山迷宫入口。 #id:lj_07_maze_left_009
-    “王爷你进去吧，都准备好了。” #id:lj_07_maze_left_010
-    主角问准备什么，说这假山迷宫两分钟就能逛完；“您进去就知道啦！哎哟！别耽误了时辰。”说罢用力推主角。 #id:lj_07_maze_left_011
-    jump 07_maze_middle/
+[background arg="res://art/backgrounds/maze_stone_corridor.png" fade="0.0"]
+audio ambience "res://audio/sfx/14_wind/wind_in_the_top_of_the_mountain.wav" [fade="0.5" volume="-8.0" bus="SFX" loop="true"]
+[color=#696969][i]※当前位置  迷宫※[/i][/color] #id:lj_07_maze_entry_000
+沿着路走，穿过两个门洞就到了花园，刚刚那人说这里有戏，但却不见戏台。
+沿着路走，穿过两个门洞就到了花园，刚刚那人说这里有戏，但却不见戏台。
+琢磨着搞点花揣在袖子里，四下看着这里植物茂盛但却没有花。
+purpleGuy: “哟~王爷来了。”
+他两手钳住我的左臂，将我拖到人群中心。我有点抵触想抽出手臂。
+purpleGuy: “王爷，前个月那个女的的男人，已经杀了。嘿嘿，正在给您抓来的路上。”
+我回答道：
+- ”你杀人了？“
+    character/我: ”你杀人了？“
+    purpleGuy: “王爷！这话怎么说？”
+    purpleGuy: “不是我杀人，是你要杀的人啊！”
+    我感觉不妙，有点想逃了，被他钳住的手，感觉已经发麻，血液无法流通，左手应该就要废了。
+    purpleGuy: “王爷你是不是哪里不舒服？今日怎么没了兴致？”
+    character/我: ”我....我....“
+    purpleGuy: “王爷你进去吧，都准备好了。”
+    见我不说话，他一把将我抓到假山迷宫的入口。
+    - 进入假山
+        jump 07_maze_middle/
+- "谁叫你杀的？把人给我复活了。"
+    character/我: "谁叫你杀的？把人给我复活了。"
+    purpleGuy: “啊？男的你也要吗？”
+    purpleGuy: “得嘞王爷，我一会儿就叫人给他挖出来。”
+    他一边说着一边抓着我到了假山迷宫的入口。
+    purpleGuy: 一边说着一边抓着我到了假山迷宫的入口
+    character/我: “准备什么了？我问他，这假山迷宫我进去过，两分钟就能逛完，有什么好准备的。”
+    purpleGuy: “您进去就知道啦！哎哟！别耽误了时辰。”
+    - 进入假山
+        jump 07_maze_middle/

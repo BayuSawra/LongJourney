@@ -38,7 +38,10 @@ Dialogic 继续使用自己的翻译与事件系统，不引入新的业务框�
 当前内容制作阶段推迟目标语言。`project.godot` 中
 `localization/defer_target_locales=true` 时，游戏只启用简体中文；`check`、编辑器预览和
 界面截图验收也只检查中文源。`en.po` 可以暂时缺条目、多条目、为空或与中文源不一致，
-这些都不会挡住中文编辑、试玩和验证。文件本身仍须是可读的 PO：语法损坏会直接报错。
+这些都不会挡住中文编辑、试玩和验证。启动时会把英文目录从 TranslationServer 卸下，
+Dialogic 的 `tr()` 不会用旧英文盖住刚改的中文；`en.po` 仍留在工程里。
+重复的 Dialogic `#id` 在此阶段只警告并写明两处来源，游戏继续播放各事件自己的中文正文，
+`check` 同样只警告、不失败。文件本身仍须是可读的 PO：语法损坏会直接报错。
 空 `player_name` 表示默认名称，由当前语言显示；自定义姓名和存档名保持原样。
 历史记录与存档保存稳定 key 和变量快照，不把中文渲染结果当成跨语言文本来源。
 未带 `#id` 的试写行没有稳定 key，记录和手动存档改存 timeline 原文快照；补上 `#id`
@@ -68,6 +71,7 @@ localization/defer_target_locales=true
 
 此开关写在 `project.godot` 里，编辑器、`check` 和 `verify.py` 使用同一规则。
 它不把缺英文回退成中文或空串；目标语言根本不进入游玩和验收。
+重复 `#id` 留到关闭该开关后再作为失败：届时运行时和 `check` / `check-targets` 都会拒绝它们。
 不提交的 `override.cfg` 仍可用 `localization/source_only_editing=true` 在本机额外锁住中文，
 即使以后关掉上面的项目开关也生效。
 

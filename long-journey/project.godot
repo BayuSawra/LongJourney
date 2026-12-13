@@ -59,7 +59,8 @@ directories/dch_directory={
 "character/storeOwner": "res://character/storeOwner.dch",
 "character/wife": "res://character/wife.dch",
 "character/我": "res://character/我.dch",
-"noone": "res://character/noone.dch"
+"noone": "res://character/noone.dch",
+"purpleGuy": "res://character/purpleGuy.dch"
 }
 directories/dtl_directory={
 "00_start": "res://timelines/00_start.dtl",
@@ -75,6 +76,13 @@ directories/dtl_directory={
 "05_4shiling": "res://timelines/05_4shiling.dtl",
 "05_shiling": "res://timelines/05_shiling.dtl",
 "06_luyuan": "res://timelines/06_luyuan.dtl",
+"07_1-1": "res://timelines/07_1-1.dtl",
+"07_1-2": "res://timelines/07_1-2.dtl",
+"07_1-3": "res://timelines/07_1-3.dtl",
+"07_2-1": "res://timelines/07_2-1.dtl",
+"07_2-2": "res://timelines/07_2-2.dtl",
+"07_2-3": "res://timelines/07_2-3.dtl",
+"07_eavesdropping": "res://timelines/07_eavesdropping.dtl",
 "07_maze_entry": "res://timelines/07_maze_entry.dtl",
 "07_maze_exit": "res://timelines/07_maze_exit.dtl",
 "07_maze_left": "res://timelines/07_maze_left.dtl",

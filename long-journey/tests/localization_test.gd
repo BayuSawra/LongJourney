@@ -89,6 +89,31 @@ func test_target_catalog_is_validated_when_selected() -> void:
 	assert_str(Localization._catalog_mismatch("en")).is_empty()
 
 
+func test_source_only_duplicate_dialogic_key_does_not_quit() -> void:
+	assert_bool(Localization.is_source_only_editing()).is_true()
+	var key := "Text/lj_authoring_duplicate/text"
+	assert_bool(Localization._note_dialogic_source(key, "露园", "res://timelines/06_luyuan.dtl")).is_true()
+	assert_bool(Localization._note_dialogic_source(key, "迷宫", "res://timelines/07_maze_entry.dtl")).is_true()
+	assert_str(String(Localization.dialogic_sources[key])).is_equal("露园")
+	assert_bool(Localization._duplicate_dialogic_keys.has(key)).is_true()
+	assert_str(Localization.render_record({
+		"key": key,
+		"source": "迷宫",
+		"variables": {},
+	})).is_equal("迷宫")
+	Localization.dialogic_sources.erase(key)
+	Localization._dialogic_source_origins.erase(key)
+	Localization._duplicate_dialogic_keys.erase(key)
+
+
+func test_deferred_targets_stay_out_of_the_translation_server() -> void:
+	if not Localization.is_source_only_editing():
+		return
+	for translation in TranslationServer.get_translations():
+		assert_str(translation.locale).is_not_equal("en")
+	assert_str(String(Localization.catalogs["en"].get_message("locale.name"))).is_not_empty()
+
+
 func test_source_only_editing_disables_target_validation() -> void:
 	ProjectSettings.set_setting(SOURCE_ONLY_EDITING_SETTING, true)
 	assert_bool(Localization.is_source_only_editing()).is_true()

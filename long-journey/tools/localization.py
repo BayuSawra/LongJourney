@@ -49,9 +49,14 @@ def _text_event_source(body: str) -> str:
     return _unescape_text_event(value)
 
 
-def extract_dialogic_sources(project: Path) -> dict[str, str]:
-    """Read Chinese source text from registered Dialogic timeline event lines."""
+def extract_dialogic_sources(project: Path, strict: bool = True) -> dict[str, str]:
+    """Read Chinese source text from registered Dialogic timeline event lines.
+
+    strict=False keeps the first copy of a repeated #id and warns. Chinese content
+    production uses that mode; turning target locales back on passes strict=True.
+    """
     sources: dict[str, str] = {}
+    origins: dict[str, str] = {}
     for path in sorted((project / "timelines").glob("*.dtl")):
         for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
             id_match = DIALOGIC_ID_RE.search(line)
@@ -69,9 +74,8 @@ def extract_dialogic_sources(project: Path) -> dict[str, str]:
                 key = f"Choice/{translation_id}/text"
                 if not event_text:
                     raise ValueError(f"{path}:{number}: empty choice source text for {translation_id}")
-                if key in sources:
-                    raise ValueError(f"{path}:{number}: duplicate Dialogic source ID {translation_id}")
-                sources[key] = event_text
+                if not _keep_dialogic_source(sources, origins, key, event_text, path, number, translation_id, strict):
+                    continue
                 alt_match = ALT_TEXT_RE.search(choice[split_at:])
                 if alt_match:
                     disabled = alt_match.group(1).replace('\\"', '"')
@@ -79,16 +83,40 @@ def extract_dialogic_sources(project: Path) -> dict[str, str]:
                         raise ValueError(
                             f"{path}:{number}: empty choice disabled source text for {translation_id}"
                         )
-                    sources[f"Choice/{translation_id}/disabled_text"] = disabled
+                    disabled_key = f"Choice/{translation_id}/disabled_text"
+                    _keep_dialogic_source(
+                        sources, origins, disabled_key, disabled, path, number, translation_id, strict
+                    )
                 continue
             event_text = _text_event_source(content)
             key = f"Text/{translation_id}/text"
             if not event_text:
                 raise ValueError(f"{path}:{number}: empty text source event for {translation_id}")
-            if key in sources:
-                raise ValueError(f"{path}:{number}: duplicate Dialogic source ID {translation_id}")
-            sources[key] = event_text
+            _keep_dialogic_source(sources, origins, key, event_text, path, number, translation_id, strict)
     return sources
+
+
+def _keep_dialogic_source(
+    sources: dict[str, str],
+    origins: dict[str, str],
+    key: str,
+    text: str,
+    path: Path,
+    number: int,
+    translation_id: str,
+    strict: bool,
+) -> bool:
+    if key not in sources:
+        sources[key] = text
+        origins[key] = f"{path}:{number}"
+        return True
+    message = (
+        f"{path}:{number}: duplicate Dialogic source ID {translation_id} (also {origins[key]})"
+    )
+    if strict:
+        raise ValueError(message)
+    print(f"Localization warning: {message}", file=sys.stderr)
+    return False
 
 
 def read_po(path: Path) -> tuple[dict[str, str], dict[str, Message]]:
@@ -352,7 +380,7 @@ def validate_catalogs(
 
 
 def check_project(root: Path, source_only: bool = False) -> tuple[int, int, int]:
-    dialogic_sources = extract_dialogic_sources(root)
+    dialogic_sources = extract_dialogic_sources(root, strict=not source_only)
     catalogs = validate_catalogs(root / "localization", dialogic_sources, source_only)
     source = catalogs[SOURCE_LOCALE]
     config = (root / "project.godot").read_text(encoding="utf-8")

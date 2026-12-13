@@ -81,7 +81,7 @@ python tools/verify_mcp.py --godot <Godot-4.7-console.exe绝对路径>
 
 界面与图鉴共享文案集中在 `localization/<locale>.po`；Dialogic 中文原文直接写在
 `timelines/*.dtl`，目标语言译文写入对应 PO。内容制作期间
-`localization/defer_target_locales=true`，改中文不要求同步英文。编辑、新增语言、
+`localization/defer_target_locales=true`，改中文不要求同步英文，重复 `#id` 和已有英文目录也不中断试玩。编辑、新增语言、
 严格校验及 V3 存档兼容边界见 `LOCALIZATION.md`。
 
 ## UI 视觉验收
