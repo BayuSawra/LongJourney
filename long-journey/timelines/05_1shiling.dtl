@@ -15,4 +15,5 @@
 	[wait time="1.0"]
 	- 收入囊中，继续探索
 		set {flower} += 1.0
+		set {jiahua} = true
 		jump 05_2shiling/
