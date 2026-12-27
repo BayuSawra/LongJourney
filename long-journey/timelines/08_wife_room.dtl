@@ -75,5 +75,7 @@ character/wife: “你问我什么时候能出院？我真的不想再说你，�
 是那个歪嘴护士！
 她一只手从侧面挡住嘴，贴着我的耳朵告诉我，这里是：
 ”死无葬身之地。“
+[background fade="0.0"]
 audio action -
-jump 09_ending/
+- 游戏结束
+    jump 09_ending/

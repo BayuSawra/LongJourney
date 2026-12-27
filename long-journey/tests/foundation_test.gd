@@ -351,17 +351,44 @@ func test_main_menu_start_and_cross_scene_load() -> void:
 
 
 func test_story_ending_returns_to_main_menu() -> void:
+	await _play_ending_choice_and_return("09_ending", "回到主界面")
+
+
+func test_broken_ending_choice_returns_to_main_menu() -> void:
+	await _play_ending_choice_and_return("12_broken", "游戏结束")
+
+
+func _play_ending_choice_and_return(timeline_id: String, choice_text: String) -> void:
 	assert_int(get_tree().change_scene_to_file("res://scenes/scene_1.tscn")).is_equal(OK)
 	await get_tree().scene_changed
 	await get_tree().process_frame
 	await Dialogic.end_timeline(true)
-	Dialogic.start("09_ending")
-	await get_tree().process_frame
-	await Dialogic.end_timeline(true)
-	for _frame in 20:
+	Dialogic.start(timeline_id)
+	var choices: Array = []
+	var choice_deadline := Time.get_ticks_msec() + 8000
+	while Time.get_ticks_msec() < choice_deadline:
+		if Dialogic.current_state == Dialogic.States.REVEALING_TEXT:
+			Dialogic.Text.skip_text_reveal()
+		elif Dialogic.current_state == Dialogic.States.IDLE:
+			Dialogic.Inputs.dialogic_action.emit()
+		if Dialogic.current_state == Dialogic.States.AWAITING_CHOICE:
+			choices = Dialogic.Choices.get_current_question_info().get("choices", [])
+			break
+		await get_tree().process_frame
+	assert_int(choices.size()).is_equal(1)
+	assert_str(str(choices[0].get("text", ""))).is_equal(choice_text)
+	Dialogic.Choices._choice_blocker.stop()
+	Dialogic.Choices._on_choice_selected(choices[0])
+	await _assert_returned_to_main_menu()
+
+
+func _assert_returned_to_main_menu() -> void:
+	var deadline := Time.get_ticks_msec() + 3000
+	while Time.get_ticks_msec() < deadline:
 		if get_tree().current_scene and get_tree().current_scene.scene_file_path == "res://scenes/mainMenu.tscn":
 			break
 		await get_tree().process_frame
+	assert_object(get_tree().current_scene).is_not_null()
 	assert_str(get_tree().current_scene.scene_file_path).is_equal("res://scenes/mainMenu.tscn")
 	var menu := get_tree().current_scene
 	menu.get_node("BGM").stop()

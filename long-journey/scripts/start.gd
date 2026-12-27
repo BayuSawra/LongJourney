@@ -1,6 +1,9 @@
 extends Node2D # 场景 1 开始播放第一段对话
 
-const ENDING_TIMELINE_PATH := "res://timelines/09_ending.dtl"
+const ENDING_TIMELINE_PATHS: Array[String] = [
+	"res://timelines/09_ending.dtl",
+	"res://timelines/12_broken.dtl",
+]
 const MAIN_MENU_PATH := "res://scenes/mainMenu.tscn"
 
 var _active_timeline_path := ""
@@ -30,7 +33,7 @@ func _on_timeline_started() -> void:
 func _on_timeline_ended() -> void:
 	var ended_timeline_path := _active_timeline_path
 	_active_timeline_path = ""
-	if ended_timeline_path != ENDING_TIMELINE_PATH or _returning_to_menu:
+	if ended_timeline_path not in ENDING_TIMELINE_PATHS or _returning_to_menu:
 		return
 	_returning_to_menu = true
 	call_deferred("_return_to_main_menu")

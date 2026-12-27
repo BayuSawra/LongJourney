@@ -1,1 +1,4 @@
-游戏结束 #id:lj_09_ending_006
+游戏结束，下次再见 #id:lj_09_ending_006
+[background fade="0.0"]
+- 回到主界面
+	[end_timeline]
