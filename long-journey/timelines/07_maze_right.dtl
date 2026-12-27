@@ -1,6 +1,6 @@
 [background arg="res://art/backgrounds/maze_right_bamboo.png" fade="0.0"]
 audio ambience "res://audio/sfx/21_forest_insects/windy_humming_forest_with_birds.wav" [fade="0.5" volume="-8.0" bus="SFX" loop="true"]
-[color=#696969][i]※当前位置  迷宫※[/i][/color] #id:lj_07_maze_right_000
+[color=#696969][i]※当前位置  露园※[/i][/color] #id:lj_07_maze_right_000
 
 audio ambience -
 audio ambience "res://audio/sfx/35_muffled_voices/muffled_voices_mp3.mp3" [fade="0.5" volume="-14.0" bus="SFX" loop="true"]

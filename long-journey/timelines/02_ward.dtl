@@ -5,19 +5,7 @@ audio ambience -
 audio ambience "res://audio/sfx/20_hospital_hum/a_c_hum.mp3" [fade="0.5" volume="-8.0" bus="SFX" loop="true"]
 [color=#696969][i]※当前位置  住院部※[/i][/color] #id:lj_02_ward_000
 
-else:
-    character/nurse1: “没带花别进去。” #id:lj_02_ward_003
-    一个虎背熊腰的护士拦住我。 #id:lj_02_ward_004
-    character/我: “我是7楼505床病人的丈夫。” #id:lj_02_ward_001a
-    character/我: “我经常来，你们医院的护士都认识我。” #id:lj_02_ward_001
-    character/nurse1: “我就不认识你！没带花就别在这丢人现眼！有点常识都知道要带五朵花！”
-    
-    她翻了一个白眼，粗鲁地朝我摆了摆手，要我走远些。 #id:lj_02_ward_006
-    看来今天不准备好花，是进不去了。 #id:lj_02_ward_002
-    
-    - 回医院楼下 #id:lj_02_ward_007
-        jump 01_hospital/
-elif {hualan} and {flower} >= 5:
+if {hualan} and {flower} >= 5:
     我再次来到住院部楼下。 #id:lj_02_ward_012
     character/nurse1: “这都几点了？叫你拿5朵花怎么就这么费劲？“ #id:lj_02_ward_013
     - 进入病房
@@ -31,3 +19,15 @@ elif {flower} >= 5:
     - 进入病房
         [save slot="auto"]
         jump 08_wife_room/
+else:
+    character/nurse1: “没带花别进去。” #id:lj_02_ward_003
+    一个虎背熊腰的护士拦住我。 #id:lj_02_ward_004
+    character/我: “我是7楼505床病人的丈夫。” #id:lj_02_ward_001a
+    character/我: “我经常来，你们医院的护士都认识我。” #id:lj_02_ward_001
+    character/nurse1: “我就不认识你！没带花就别在这丢人现眼！有点常识都知道要带五朵花！”
+    
+    她翻了一个白眼，粗鲁地朝我摆了摆手，要我走远些。 #id:lj_02_ward_006
+    看来今天不准备好花，是进不去了。 #id:lj_02_ward_002
+    
+    - 回医院楼下 #id:lj_02_ward_007
+        jump 01_hospital/

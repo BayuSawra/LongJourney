@@ -4,7 +4,7 @@ const MANIFEST_PATH := "res://art/backgrounds/manifest.json"
 const FORMAL_TIMELINES: Array[String] = [
 	"00_start", "01_hospital", "02_ward", "03_crossroads", "04_flower_shop",
 	"05_shiling", "06_luyuan", "07_maze_entry", "07_maze_left", "07_maze_middle",
-	"07_maze_right", "07_maze_exit", "08_wife_room", "09_ending", "10_morgue",
+	"07_maze_right", "08_wife_room", "09_ending", "10_morgue",
 ]
 
 

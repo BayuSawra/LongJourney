@@ -107,9 +107,6 @@ msgstr "医院"
 msgid "location.luyuan"
 msgstr "露园"
 
-msgid "location.maze"
-msgstr "迷宫"
-
 msgid "location.morgue"
 msgstr "医院-停尸房"
 
@@ -550,9 +547,6 @@ msgstr "露园"
 
 msgid "save.timeline.07_maze_entry"
 msgstr "迷宫入口"
-
-msgid "save.timeline.07_maze_exit"
-msgstr "迷宫出口"
 
 msgid "save.timeline.07_maze_left"
 msgstr "迷宫左路"

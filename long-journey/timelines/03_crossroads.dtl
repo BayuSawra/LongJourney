@@ -12,19 +12,29 @@ audio ambience "res://audio/sfx/14_wind/wind_in_the_top_of_the_mountain.wav" [fa
     audio action -
     set {visit_huadian} += 1.0
     jump 04_flower_shop/
-- 乘车去狮岭（车费 2 元） | [if {money} >= 2] [else="disable" alt_text="金钱不足（需要 2 元）。"] #id:lj_03_crossroads_018
-    audio action "res://audio/sfx/24_coin_payment/coin_payment.mp3" [bus="SFX" loop="false"]
-    我上了去狮岭的车，付了车费。 #id:lj_03_crossroads_019
-    audio action -
-    set {money} -= 2
-    set {visit_shiling} += 1
-    jump 05_shiling/
-- 乘车去露园（车费 2 元） | [if {money} >= 2] [else="disable" alt_text="金钱不足（需要 2 元）。"] #id:lj_03_crossroads_024
-    audio action "res://audio/sfx/24_coin_payment/coin_payment.mp3" [bus="SFX" loop="false"]
-    我上了去露园的车，付了车费。 #id:lj_03_crossroads_025
-    audio action -
-    set {money} -= 2
-    set {visit_luyuan} += 1
-    jump 06_luyuan/
+- 乘车去狮岭（车费 2 元） #id:lj_03_crossroads_018
+    if {money} >= 2:
+        audio action "res://audio/sfx/24_coin_payment/coin_payment.mp3" [bus="SFX" loop="false"]
+        我上了去狮岭的车，付了车费。 #id:lj_03_crossroads_019
+        audio action -
+        set {money} -= 2
+        set {visit_shiling} += 1
+        jump 05_shiling/
+    else:
+        钱不够了
+        - 走路回去
+            jump 12_broken/
+- 乘车去露园（车费 2 元） #id:lj_03_crossroads_024
+    if {money} >= 2:
+        audio action "res://audio/sfx/24_coin_payment/coin_payment.mp3" [bus="SFX" loop="false"]
+        我上了去露园的车，付了车费。 #id:lj_03_crossroads_025
+        audio action -
+        set {money} -= 2
+        set {visit_luyuan} += 1
+        jump 06_luyuan/
+    else:
+        钱不够了
+        - 走路回去
+            jump 12_broken/
 - 回医院 #id:lj_03_crossroads_030
     jump 01_hospital/

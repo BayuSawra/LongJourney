@@ -1,6 +1,6 @@
 [background arg="res://art/backgrounds/maze_entry.png" fade="0.0"]
 audio ambience "res://audio/sfx/14_wind/wind_in_the_top_of_the_mountain.wav" [fade="0.5" volume="-8.0" bus="SFX" loop="true"]
-[color=#696969][i]※当前位置  迷宫※[/i][/color] #id:lj_07_maze_entry_000
+[color=#696969][i]※当前位置  露园※[/i][/color] #id:lj_07_maze_entry_000
 
 audio action "res://audio/sfx/08_heavy_door/door_smash_1.mp3" [bus="SFX" loop="false"]
 我一脚跨进大门，不知怎的掀起一阵邪风，吓我一大跳，紧接着风卷起沙尘迷了我的眼，哐的一声巨响，背后的门重重关上了。 #id:lj_07_maze_entry_001

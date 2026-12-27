@@ -258,19 +258,24 @@ func test_hud_location_follows_the_running_timeline() -> void:
 		assert_bool(stems.has(timeline_id)).override_failure_message("HUD location maps an unknown timeline: " + String(timeline_id)).is_true()
 	assert_str(String(hud.LOCATION_KEYS["04_flower_shop"])).is_equal(String(hud.LOCATION_KEYS["04_2_flower_shop"]))
 	assert_str(String(hud.LOCATION_KEYS["05_shiling"])).is_equal(String(hud.LOCATION_KEYS["05_3shiling"]))
+	assert_str(String(hud.LOCATION_KEYS["07_maze_entry"])).is_equal(String(hud.LOCATION_KEYS["06_luyuan"]))
+	assert_str(String(hud.LOCATION_KEYS["07_1-1"])).is_equal(String(hud.LOCATION_KEYS["06_luyuan"]))
 	assert_str(String(hud.LOCATION_KEYS["07_maze_entry"])).is_equal(String(hud.LOCATION_KEYS["07_maze_right"]))
 	assert_str(hud.where_u_are.text).is_empty()
-	await _wait_for_location(hud, "02_ward", "住院部")
+	await _wait_for_hidden_location(hud, "00_start")
+	await _wait_for_hidden_location(hud, "11_inthebus")
+	await _wait_for_location(hud, "02_ward", "医院")
 	await _wait_for_location(hud, "04_2_flower_shop", "花店")
 	await _wait_for_location(hud, "05_3shiling", "狮岭")
-	await _wait_for_location(hud, "07_maze_right", "迷宫")
-	await _wait_for_location(hud, "10_morgue", "医院-停尸房")
+	await _wait_for_location(hud, "07_maze_right", "露园")
+	await _wait_for_location(hud, "07_1-1", "露园")
+	await _wait_for_location(hud, "10_morgue", "医院")
 	if Localization.is_source_only_editing():
 		assert_bool(Localization.set_locale("en")).is_false()
-		assert_str(hud.where_u_are.text).is_equal("医院-停尸房")
+		assert_str(hud.where_u_are.text).is_equal("医院")
 	else:
 		assert_bool(Localization.set_locale("en")).is_true()
-		assert_str(hud.where_u_are.text).is_equal("Hospital — Morgue")
+		assert_str(hud.where_u_are.text).is_equal("Hospital")
 	await Dialogic.end_timeline(true)
 	await get_tree().process_frame
 	assert_str(hud.where_u_are.text).is_empty()
@@ -285,6 +290,20 @@ func _wait_for_location(hud: Node, timeline_id: String, expected: String) -> voi
 			return
 		await get_tree().process_frame
 	assert_str(hud.where_u_are.text).is_equal(expected)
+
+
+func _wait_for_hidden_location(hud: Node, timeline_id: String) -> void:
+	Dialogic.start(timeline_id)
+	for _frame in 60:
+		if _timeline_is_running(timeline_id) and hud.where_u_are.text.is_empty():
+			return
+		await get_tree().process_frame
+	assert_bool(_timeline_is_running(timeline_id)).override_failure_message("Timeline did not start: " + timeline_id).is_true()
+	assert_str(hud.where_u_are.text).is_empty()
+
+
+func _timeline_is_running(timeline_id: String) -> bool:
+	return Dialogic.current_timeline != null and Dialogic.current_timeline.resource_path.get_file().get_basename() == timeline_id
 
 
 func test_hud_map_dots_follow_the_current_location() -> void:
@@ -315,8 +334,12 @@ func test_hud_map_dots_follow_the_current_location() -> void:
 	await _wait_for_map_dot(hud, dots, "04_flower_shop", "location.flower_shop")
 	await _wait_for_map_dot(hud, dots, "05_shiling", "location.shiling")
 	await _wait_for_map_dot(hud, dots, "06_luyuan", "location.luyuan")
-	await _wait_for_map_dot(hud, dots, "02_ward", "")
-	await _wait_for_map_dot(hud, dots, "10_morgue", "")
+	await _wait_for_map_dot(hud, dots, "07_maze_right", "location.luyuan")
+	await _wait_for_map_dot(hud, dots, "07_1-1", "location.luyuan")
+	await _wait_for_map_dot(hud, dots, "02_ward", "location.hospital")
+	await _wait_for_map_dot(hud, dots, "10_morgue", "location.hospital")
+	await _wait_for_map_dot(hud, dots, "00_start", "")
+	await _wait_for_map_dot(hud, dots, "11_inthebus", "")
 	_assert_map_dot_positions(dots, positions)
 	await Dialogic.end_timeline(true)
 	await get_tree().process_frame
@@ -393,8 +416,6 @@ func test_crossroads_condition_choices_keep_localized_disabled_reasons() -> void
 	timeline.process()
 	var expected := {
 		"Choice/lj_03_crossroads_012/text": "Choice/lj_03_crossroads_012/disabled_text",
-		"Choice/lj_03_crossroads_018/text": "Choice/lj_03_crossroads_018/disabled_text",
-		"Choice/lj_03_crossroads_024/text": "Choice/lj_03_crossroads_024/disabled_text",
 	}
 	for event: DialogicEvent in timeline.events:
 		var key := event.get_property_translation_key("text")

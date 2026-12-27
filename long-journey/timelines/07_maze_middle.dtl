@@ -1,6 +1,6 @@
 [background arg="res://art/backgrounds/maze_stone_corridor.png" fade="0.0"]
 audio ambience "res://audio/sfx/14_wind/wind_in_the_top_of_the_mountain.wav" [fade="0.5" volume="-8.0" bus="SFX" loop="true"]
-[color=#696969][i]※当前位置  迷宫※[/i][/color] #id:lj_07_maze_entry_000
+[color=#696969][i]※当前位置  露园※[/i][/color] #id:lj_07_maze_entry_000
 四周骤然暗了下来，转身往回看，一片漆黑，往前看，一团团的山石。
 地面隆起团团黑云，边缘锋利而尖锐，上边无数个窟窿，对着我眨眼睛。
 我该不会死在这里吧？这个想法在我脑中闪过半秒，我用力甩了甩头，希望自己这次能坚强一点。

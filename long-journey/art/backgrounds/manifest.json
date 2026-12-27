@@ -976,18 +976,6 @@
       ]
     },
     {
-      "id": "07_maze_exit",
-      "entry": [
-        "maze_exit_road"
-      ],
-      "cues": [
-        {
-          "before": "Text/lj_07_maze_exit_000/text",
-          "asset": "maze_exit_road"
-        }
-      ]
-    },
-    {
       "id": "08_wife_room",
       "entry": [
         "wife_room_curtained"

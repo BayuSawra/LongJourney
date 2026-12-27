@@ -85,7 +85,7 @@ def validate(project: Path) -> list[str]:
     required = [
         "00_start", "01_hospital", "02_ward", "03_crossroads", "04_flower_shop",
         "05_shiling", "06_luyuan", "07_maze_left", "07_maze_middle",
-        "07_maze_exit", "08_wife_room", "09_ending", "10_morgue",
+        "07_5-2", "08_wife_room", "09_ending", "10_morgue",
     ]
     for timeline_id in required:
         if timeline_id not in timelines:

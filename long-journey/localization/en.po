@@ -418,11 +418,6 @@ msgstr "Take the broad path to the left"
 msgid "Choice/lj_07_maze_entry_014/text"
 msgstr "Take the winding path to the right"
 
-#: res://timelines/07_maze_exit.dtl:6
-#. source-sha256: ac4e38d6ef1030c76bf4e97797d14024da77ff55bdcb9a2378ff4a2d0b9e37e7
-msgid "Choice/lj_07_maze_exit_003/text"
-msgstr "Enter his wife's room"
-
 #: res://timelines/07_maze_left.dtl:5
 #. source-sha256: c608c57f9a51b9bc4679f214a604d9699b0dedd0dfcda917787618c9202732b8
 msgid "Choice/lj_07_maze_left_002/text"
@@ -1413,26 +1408,6 @@ msgstr "I'm the ruler here now. I want flowers by the armful, and money by the h
 msgid "Text/lj_07_maze_entry_010/text"
 msgstr "But I can't get my bearings. I should:"
 
-#: res://timelines/07_maze_exit.dtl:1
-#. source-sha256: bffe4f4f56a40a7c5b9c32d8dbb4ce5b0d8ec81d7de0ae37c06b7ea556dfbb09
-msgid "Text/lj_07_maze_exit_000/text"
-msgstr "[color=#696969][i]※Current location: Maze※[/i][/color]"
-
-#: res://timelines/07_maze_exit.dtl:3
-#. source-sha256: d54026ab80a0415657fb867fedd3c54acdbbbdd9cd76bd83b2277c4e612c12ec
-msgid "Text/lj_07_maze_exit_001/text"
-msgstr "Wind pours in from the alley. White glue still marks the split at the toe of his leather shoe. The protagonist stands by the road, a few flowers weighing heavily against his chest. The purple-gray daylight seems filtered through old glass."
-
-#: res://timelines/07_maze_exit.dtl:4
-#. source-sha256: 985c83f3ec791c5af4a06d507fb4ef8838bbb1f9ba4d7527c31647d6c7dbe2db
-msgid "Text/lj_07_maze_exit_002/text"
-msgstr "He looks down at himself and admits that this journey has already crushed his dreams of being a prince. But someone is still waiting up ahead. Whatever happens, he has to reach her."
-
-#: res://timelines/07_maze_exit.dtl:7
-#. source-sha256: 1027af3c9566525170e8f1fc03cf1a9bf1904a68b8e40861da3e989ddfb6f851
-msgid "Text/lj_07_maze_exit_004/text"
-msgstr "Clutching the front of his coat, the protagonist follows the gray road toward the inpatient building."
-
 #: res://timelines/07_maze_left.dtl:1
 #. source-sha256: bffe4f4f56a40a7c5b9c32d8dbb4ce5b0d8ec81d7de0ae37c06b7ea556dfbb09
 msgid "Text/lj_07_maze_left_000/text"
@@ -1881,10 +1856,6 @@ msgstr "Hospital"
 #. source-sha256: 8f877081b5774ea9fbda1a2c201ab6b199cc078ba77e34660229cc3a8079915d
 msgid "location.luyuan"
 msgstr "Dew Garden"
-
-#. source-sha256: f42f970d4a40098eecf5cc902d1c7f46556a479ec750036842bbb772f424b54a
-msgid "location.maze"
-msgstr "Maze"
 
 #. source-sha256: 07ff53c74c5841ec9d24f6502e60d8e533ea358064223095b3c8485eaf01a143
 msgid "location.morgue"
@@ -2446,10 +2417,6 @@ msgstr "Dew Garden"
 #. source-sha256: 42c6e0e3d3014f9ec5211c5477798bcd2800f7e30fd45f39122bbf7155e85e5c
 msgid "save.timeline.07_maze_entry"
 msgstr "Maze Entrance"
-
-#. source-sha256: 68c974931e558f728fc43045a826e39e7efde23a48b0d6d0cb204155ac0dabad
-msgid "save.timeline.07_maze_exit"
-msgstr "Maze Exit"
 
 #. source-sha256: 6bd111761312b0872e929ee7ecadd27334f0ac63f42520e0bfc7954e8f8a4fcb
 msgid "save.timeline.07_maze_left"

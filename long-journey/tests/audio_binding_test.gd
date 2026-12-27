@@ -133,8 +133,6 @@ func test_story_audio_corrections_match_their_actions() -> void:
 	var ward := FileAccess.get_file_as_string("res://timelines/02_ward.dtl")
 	for text_id in ["lj_02_ward_016", "lj_02_ward_027"]:
 		_assert_action_cue_before_text(ward, text_id, "26_hospital_door/creaky_door_open.wav")
-	var maze_exit := FileAccess.get_file_as_string("res://timelines/07_maze_exit.dtl")
-	assert_bool(not maze_exit.contains("03_footsteps/footsteps_walking_through_woods.mp3")).is_true()
 	var shiling := FileAccess.get_file_as_string("res://timelines/05_shiling.dtl")
 	assert_bool(not shiling.contains("13_ritual_temple/japan_kashiwa_shrine_hitting_a_small_gong.mp3")).is_true()
 	var wife_room := FileAccess.get_file_as_string("res://timelines/08_wife_room.dtl")
@@ -250,8 +248,6 @@ func test_new_story_action_cues_use_selected_streams() -> void:
 	var flower_shop := FileAccess.get_file_as_string("res://timelines/04_flower_shop.dtl")
 	_assert_action_cue_before_text(flower_shop, "lj_04_flower_shop_005", "28_bucket_spill/bucket_drop_once.wav")
 	_assert_action_cue_before_text(flower_shop, "lj_04_flower_shop_011", "38_soil_rummage/selected.mp3")
-	var maze_exit := FileAccess.get_file_as_string("res://timelines/07_maze_exit.dtl")
-	_assert_action_cue_before_text(maze_exit, "lj_07_maze_exit_004", "29_road_steps/light_footsteps_on_concrete_walking_wav.mp3")
 	var maze_middle := FileAccess.get_file_as_string("res://timelines/07_maze_middle.dtl")
 	_assert_action_cue_before_text(maze_middle, "lj_07_maze_middle_015_face", "32_female_humming/woman_humming.mp3")
 	var morgue := FileAccess.get_file_as_string("res://timelines/10_morgue.dtl")

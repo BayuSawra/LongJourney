@@ -13,7 +13,7 @@ const FIELD_LABELS: Dictionary = {
 const LOCATION_KEYS: Dictionary = {
 	"00_start": "location.bus",
 	"01_hospital": "location.hospital",
-	"02_ward": "location.ward",
+	"02_ward": "location.hospital",
 	"03_crossroads": "location.crossroads",
 	"04_1_flower_shop": "location.flower_shop",
 	"04_2_flower_shop": "location.flower_shop",
@@ -24,15 +24,28 @@ const LOCATION_KEYS: Dictionary = {
 	"05_4shiling": "location.shiling",
 	"05_shiling": "location.shiling",
 	"06_luyuan": "location.luyuan",
-	"07_maze_entry": "location.maze",
-	"07_maze_exit": "location.maze",
-	"07_maze_left": "location.maze",
-	"07_maze_middle": "location.maze",
-	"07_maze_right": "location.maze",
-	"08_wife_room": "location.wife_room",
-	"09_ending": "location.ending",
-	"10_morgue": "location.morgue",
+	"07_1-1": "location.luyuan",
+	"07_1-2": "location.luyuan",
+	"07_1-3": "location.luyuan",
+	"07_2-1": "location.luyuan",
+	"07_2-2": "location.luyuan",
+	"07_2-3": "location.luyuan",
+	"07_3-1": "location.luyuan",
+	"07_3-2": "location.luyuan",
+	"07_4": "location.luyuan",
+	"07_5-1": "location.luyuan",
+	"07_5-2": "location.luyuan",
+	"07_eavesdropping": "location.luyuan",
+	"07_maze_entry": "location.luyuan",
+	"07_maze_left": "location.luyuan",
+	"07_maze_middle": "location.luyuan",
+	"07_maze_right": "location.luyuan",
+	"08_wife_room": "location.hospital",
+	"09_ending": "location.hospital",
+	"10_morgue": "location.hospital",
+	"11_inthebus": "location.bus",
 	"timeline1_0": "location.debug",
+	"12_broken": "location.bus",
 }
 
 const CAUTION_THRESHOLD := 50.0
@@ -48,6 +61,10 @@ const MAP_LOCATION_KEYS: Array[String] = [
 	"location.crossroads",
 	"location.shiling",
 	"location.luyuan",
+]
+## 这些地点只出现在 timeline 正文，HUD 地点文字留空。
+const HUD_HIDDEN_LOCATION_KEYS: Array[String] = [
+	"location.bus",
 ]
 const MAP_DOT_IDLE := Color(1, 1, 1, 1)
 const MAP_DOT_HERE := Color(1, 0, 0, 1)
@@ -115,7 +132,10 @@ func _refresh_location() -> void:
 			get_tree().quit(2)
 			return
 		location_key = String(LOCATION_KEYS[timeline_id])
-		where_u_are.text = Localization.text(location_key)
+		if HUD_HIDDEN_LOCATION_KEYS.has(location_key):
+			where_u_are.text = ""
+		else:
+			where_u_are.text = Localization.text(location_key)
 	else:
 		where_u_are.text = ""
 	_refresh_map_dots(location_key)
