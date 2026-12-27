@@ -170,7 +170,6 @@ func test_paid_choices_require_enough_money() -> void:
 		{"timeline": "03_crossroads", "text": "乘车去狮岭（车费 2 元）", "cost": 2},
 		{"timeline": "03_crossroads", "text": "乘车去露园（车费 2 元）", "cost": 2},
 		{"timeline": "06_luyuan", "text": "买票进园（4元）", "cost": 4},
-		{"timeline": "05_shiling", "text": "乘车回十字路口（车费2元）", "cost": 2},
 		{"timeline": "05_4shiling", "text": "乘车回十字路口（车费2元）", "cost": 2},
 		{"timeline": "07_5-2", "text": "乘车去十字路口（车费2元）", "cost": 2},
 	]
@@ -231,7 +230,6 @@ func test_return_trips_block_when_money_is_short() -> void:
 	GameState.set_var("visit_shiling", 2)
 	GameState.set_var("money", 1)
 	await _assert_return_trip_blocked("05_4shiling", "乘车回十字路口（车费2元）")
-	await _assert_return_trip_blocked("05_shiling", "乘车回十字路口（车费2元）")
 	await _assert_return_trip_blocked("07_5-2", "乘车去十字路口（车费2元）")
 	GameState.set_var("money", 2)
 	var paid_choices := await _collect_choices("05_4shiling")
@@ -241,6 +239,98 @@ func test_return_trips_block_when_money_is_short() -> void:
 	GameState.set_var("flower", original_flower)
 	GameState.set_var("visit_shiling", original_visits)
 	SaveManager._loading = false
+
+
+func test_repeat_visits_close_luyuan_and_shiling() -> void:
+	var original_luyuan = GameState.get_var("visit_luyuan")
+	var original_shiling = GameState.get_var("visit_shiling")
+	SaveManager._loading = true
+	await Dialogic.end_timeline(true)
+	await _assert_repeat_visit_returns_to_crossroads(
+		"06_luyuan", "visit_luyuan", 2, "有点晚了，露园关门了。"
+	)
+	await _assert_repeat_visit_returns_to_crossroads(
+		"06_luyuan", "visit_luyuan", 3, "有点晚了，露园关门了。"
+	)
+	await _assert_repeat_visit_returns_to_crossroads(
+		"05_shiling", "visit_shiling", 2, "红灯侵蚀整座山丘，一个人都没有。"
+	)
+	await _assert_repeat_visit_returns_to_crossroads(
+		"05_shiling", "visit_shiling", 3, "红灯侵蚀整座山丘，一个人都没有。"
+	)
+	GameState.set_var("visit_luyuan", 1)
+	var first_luyuan := await _collect_choices_after_input("06_luyuan")
+	_assert_choices(first_luyuan, [
+		{"text": "买票进园（4元）", "disabled": false},
+		{"text": "现在先不去，回到十字路口", "disabled": false},
+	])
+	await Dialogic.end_timeline(true)
+	GameState.set_var("visit_shiling", 1)
+	var first_shiling := await _collect_choices("05_shiling")
+	_assert_choices(first_shiling, [{"text": "开始找花", "disabled": false}])
+	await Dialogic.end_timeline(true)
+	GameState.set_var("visit_luyuan", original_luyuan)
+	GameState.set_var("visit_shiling", original_shiling)
+	SaveManager._loading = false
+
+
+func _assert_repeat_visit_returns_to_crossroads(
+		timeline_id: String, visit_var: String, visit_count: int, expected_text: String
+) -> void:
+	await Dialogic.end_timeline(true)
+	GameState.set_var(visit_var, visit_count)
+	var choices := await _collect_choices_and_text(timeline_id, expected_text)
+	_assert_choices(choices, [{"text": "回十字路口", "disabled": false}])
+	Dialogic.Choices._choice_blocker.stop()
+	Dialogic.Choices._on_choice_selected(choices[0])
+	var jumped := false
+	for _frame in 180:
+		if Dialogic.current_timeline != null and Dialogic.current_timeline.resource_path.get_file().get_basename() == "03_crossroads":
+			jumped = true
+			break
+		await get_tree().process_frame
+	assert_bool(jumped).override_failure_message(
+		"回十字路口 did not jump to 03_crossroads from %s visit %d" % [timeline_id, visit_count]
+	).is_true()
+	await Dialogic.end_timeline(true)
+
+
+func _collect_choices_and_text(timeline_id: String, expected_text: String) -> Array:
+	Dialogic.start(timeline_id)
+	var seen_text := ""
+	for _frame in 360:
+		if Dialogic.current_state == Dialogic.States.REVEALING_TEXT:
+			Dialogic.Text.skip_text_reveal()
+		elif Dialogic.current_state == Dialogic.States.IDLE:
+			Dialogic.Inputs.dialogic_action.emit()
+		if not Localization.dialogue.is_empty():
+			seen_text += Localization.render_record(Localization.dialogue)
+		if Dialogic.current_state == Dialogic.States.AWAITING_CHOICE:
+			assert_bool(seen_text.contains(expected_text)).override_failure_message(
+				"Did not show '%s' in %s" % [expected_text, timeline_id]
+			).is_true()
+			return Dialogic.Choices.last_question_info.get("choices", [])
+		await get_tree().process_frame
+	assert_bool(false).override_failure_message("Timeline did not reach choices: " + timeline_id).is_true()
+	return []
+
+
+func _collect_choices_after_input(timeline_id: String) -> Array:
+	Dialogic.start(timeline_id)
+	for _frame in 480:
+		if Dialogic.current_state == Dialogic.States.REVEALING_TEXT:
+			Dialogic.Text.skip_text_reveal()
+		elif Dialogic.current_state == Dialogic.States.IDLE:
+			Dialogic.Inputs.dialogic_action.emit()
+		elif Dialogic.current_state == Dialogic.States.WAITING:
+			var event: DialogicEvent = Dialogic.current_timeline_events[Dialogic.current_event_idx]
+			if event is DialogicTextInputEvent:
+				Dialogic.TextInput.input_confirmed.emit("海临")
+		elif Dialogic.current_state == Dialogic.States.AWAITING_CHOICE:
+			return Dialogic.Choices.last_question_info.get("choices", [])
+		await get_tree().process_frame
+	assert_bool(false).override_failure_message("Timeline did not reach choices: " + timeline_id).is_true()
+	return []
 
 
 func _find_choice(timeline: DialogicTimeline, text: String) -> DialogicChoiceEvent:

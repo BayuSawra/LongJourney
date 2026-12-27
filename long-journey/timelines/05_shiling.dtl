@@ -20,13 +20,7 @@ if {visit_shiling} == 1:
     [wait time="1.0"]
     - 开始找花
         jump 05_1shiling/
-else:
-    到了下班的时间，狮岭已经关门了。
-    - 乘车回十字路口（车费2元）
-        if {money} >= 2:
-            set {money} -= 2.0
-            jump 03_crossroads/
-        else:
-            钱不够了
-            - 走路回去
-                jump 12_broken/
+elif {visit_shiling} >= 2:
+    红灯侵蚀整座山丘，一个人都没有。 #id:lj_05_shiling_260
+    - 回十字路口 #id:lj_05_shiling_261
+        jump 03_crossroads/
