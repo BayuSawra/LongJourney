@@ -102,6 +102,7 @@ def localization_tools():
         path = Path(__file__).resolve().parent / "localization.py"
         spec = importlib.util.spec_from_file_location("lj_localization", path)
         module = importlib.util.module_from_spec(spec)
+        sys.modules[spec.name] = module
         spec.loader.exec_module(module)
         localization_tools.module = module
     return localization_tools.module

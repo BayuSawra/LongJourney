@@ -24,6 +24,7 @@ def qa_locales(project: Path) -> tuple[str, ...]:
     path = Path(__file__).resolve().parent / "localization.py"
     spec = importlib.util.spec_from_file_location("lj_localization_for_qa", path)
     module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module
     spec.loader.exec_module(module)
     return module.translation_check_locales(project)
 ERROR_LINE = re.compile(r"^(?:SCRIPT ERROR:|ERROR:)", re.MULTILINE)
