@@ -1,7 +1,7 @@
 ---
 name: lore
 description: >-
-  Maintains LongeJourney canon files under lore/. Use only when the user
+  Maintains LongJourney canon files under lore/. Use only when the user
   explicitly asks to query, add, edit, or validate lore, 正典, or story canon.
   Do not use for code, UI, scenes, timelines, dialogue, bugs, or general
   game development.

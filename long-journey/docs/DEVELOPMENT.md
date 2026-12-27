@@ -28,7 +28,7 @@ if ($LASTEXITCODE -ne 0) { throw "Verification failed" }
 
 - 固定引擎：`4.7.stable.official.5b4e0cb0f`，Windows standard；安装器与 CI 使用相同 SHA512。
 - 图形编辑器：仓库 `.local-tools/godot-4.7/Godot_v4.7-stable_win64.exe`。
-- 保留 Dialogic、gdUnit4、Godot .NET MCP、Longe Lore Tools 的现有版本和本地补丁。
+- 保留 Dialogic、gdUnit4、Godot .NET MCP、Long Journey Lore Tools 的现有版本和本地补丁。
 - 4.7 验证：54 项 Python 工具测试、50 项 Godot 回归、冷导入与启动冒烟通过。
 - MCP 图形验收：15 个工具、场景分析、主场景运行/停止、实时错误回传及编辑器正常退出通过。
 - MCP 的 4.7 接口兼容补丁见 `THIRD_PARTY.md`；无需 .NET SDK。
