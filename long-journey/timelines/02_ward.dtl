@@ -7,12 +7,12 @@ audio ambience "res://audio/sfx/20_hospital_hum/a_c_hum.mp3" [fade="0.5" volume=
 
 if {hualan} and {flower} >= 5:
     我再次来到住院部楼下。 #id:lj_02_ward_012
-    character/nurse1: “这都几点了？叫你拿5朵花怎么就这么费劲？“ #id:lj_02_ward_013
+    character/nurse1: “这都几点了？叫你拿5朵花怎么就这么费劲？” #id:lj_02_ward_013
     - 进入病房
         [save slot="auto"]
         jump 08_wife_room/
 elif {flower} >= 5:
-    character/nurse1: “这都几点了？叫你拿5朵花怎么就这么费劲？“
+    character/nurse1: “这都几点了？叫你拿5朵花怎么就这么费劲？”
     歪嘴护士一见我来了就开骂。
     “这些花你就乱七八糟的拿在手里啊？怎么不买个花篮提一下？”
     说罢白了我一眼，摆手让我进去。

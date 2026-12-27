@@ -1,10 +1,10 @@
 [background arg="res://art/backgrounds/flower_shop_open_offering.png" fade="0.6"]
 audio action "res://audio/sfx/38_soil_rummage/selected.mp3" [bus="SFX" loop="false"]
-character/我: "……我知道你想害要我。"
+character/我: “……我知道你想害要我。”
 character/我: “你早就知道我今天会来吧？”
 “故意针对我？不想让我好过呗？”
 她用看怪物一般的眼神上下打量我一番。 #id:lj_04_flower_shop_011
-character/storeOwner: "神经病。"
+character/storeOwner: “神经病。”
 这丑东西将脸侧向一边，不再理我。
 我顶着寒风死死的盯着她，我的眼神无比正义，我的表情无比狰狞。
 这是我对着镜子演练过无数次的震撼表情，专门用来对付暗中害我的小人。

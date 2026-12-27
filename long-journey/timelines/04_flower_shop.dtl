@@ -7,14 +7,14 @@ audio ambience "res://audio/sfx/14_wind/wind_in_the_top_of_the_mountain.wav" [fa
 if {visit_huadian} == 1.0:
     这是一个极小的花店，大约有两平，老板正在玩手机。 #id:lj_04_flower_shop_002
     
-    character/storeOwner: "你要买花吗？" #id:lj_04_flower_shop_003
+    character/storeOwner: “你要买花吗？” #id:lj_04_flower_shop_003
     character/我: “嗯。” #id:lj_04_flower_shop_003a
-    character/storeOwner: "这段时间没什么生意，我没卖花了。" #id:lj_04_flower_shop_003b
+    character/storeOwner: “这段时间没什么生意，我没卖花了。” #id:lj_04_flower_shop_003b
     她指了指地上的几个水桶。 #id:lj_04_flower_shop_003c
     我看了一下，桶里面全填着土，不知道什么意思。 #id:lj_04_flower_shop_003d
-    character/我: "你装这些土干什么？" #id:lj_04_flower_shop_003e
-    character/storeOwner: "看不出来吗？我现在改行养蛤蟆。" #id:lj_04_flower_shop_003f
-    character/storeOwner: "它们现在都在土里冬眠。明年开春了我卖蛤蟆卵，能赚钱。" #id:lj_04_flower_shop_003g
+    character/我: “你装这些土干什么？” #id:lj_04_flower_shop_003e
+    character/storeOwner: “看不出来吗？我现在改行养蛤蟆。” #id:lj_04_flower_shop_003f
+    character/storeOwner: “它们现在都在土里冬眠。明年开春了我卖蛤蟆卵，能赚钱。” #id:lj_04_flower_shop_003g
     这婆娘真是想钱想疯了！把花店开在医院旁边却干起别的买卖！ #id:lj_04_flower_shop_003h
     可见她有多歹毒，明明知道我今天会来买花！ #id:lj_04_flower_shop_003i
     也许是昨晚，更有可能就是今天早上！她便开始养蛤蟆了！
